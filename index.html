@@ -1,0 +1,413 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>D'AYAM · Crispy Fried Chicken</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <style>
+    :root {
+      --primary: #f97316;
+      --primary-dark: #ea580c;
+      --accent: #dc2626;
+      --text-dark: #2d2d2d;
+      --text-light: #6b7280;
+      --bg-light: #fff7ed;
+      --white: #ffffff;
+      --shadow: 0 10px 15px -3px rgba(0,0,0,0.1), 0 4px 6px -2px rgba(0,0,0,0.05);
+    }
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+    body {
+      font-family: 'Poppins', sans-serif;
+      line-height: 1.6;
+      color: var(--text-dark);
+      background-color: var(--white);
+    }
+    .container {
+      width: 90%;
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+    .btn {
+      display: inline-block;
+      background: var(--primary);
+      color: var(--white);
+      padding: 12px 30px;
+      border-radius: 50px;
+      text-decoration: none;
+      font-weight: 600;
+      transition: background 0.3s ease;
+      border: none;
+      cursor: pointer;
+      box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+    }
+    .btn:hover {
+      background: var(--primary-dark);
+      transform: translateY(-2px);
+      box-shadow: 0 6px 10px rgba(0,0,0,0.15);
+    }
+    .btn-wa {
+      background: #25D366;
+    }
+    .btn-wa:hover {
+      background: #128C7E;
+    }
+    header {
+      background: var(--white);
+      box-shadow: var(--shadow);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+    .header-container {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 15px 0;
+    }
+    .logo {
+      font-size: 2rem;
+      font-weight: 700;
+      color: var(--primary);
+      letter-spacing: 1px;
+    }
+    .logo span {
+      color: var(--accent);
+      font-size: 1.8rem;
+    }
+    .nav-menu {
+      display: flex;
+      list-style: none;
+    }
+    .nav-menu li {
+      margin-left: 30px;
+    }
+    .nav-menu a {
+      text-decoration: none;
+      color: var(--text-dark);
+      font-weight: 500;
+      transition: color 0.3s;
+    }
+    .nav-menu a:hover {
+      color: var(--primary);
+    }
+    .menu-toggle {
+      display: none;
+      font-size: 1.5rem;
+      cursor: pointer;
+    }
+    .hero {
+      padding: 60px 0 80px;
+      background: linear-gradient(135deg, #fff7ed 0%, #fed7aa 100%);
+    }
+    .hero .container {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 40px;
+      align-items: center;
+    }
+    .hero-content h1 {
+      font-size: 3.2rem;
+      line-height: 1.2;
+      margin-bottom: 15px;
+      color: var(--text-dark);
+    }
+    .hero-content h1 span {
+      color: var(--primary);
+      display: block;
+      font-size: 2.8rem;
+    }
+    .hero-content p {
+      font-size: 1.2rem;
+      color: var(--text-light);
+      margin-bottom: 25px;
+    }
+    .price-tag {
+      background: var(--accent);
+      color: white;
+      display: inline-block;
+      padding: 8px 25px;
+      border-radius: 40px;
+      font-size: 2rem;
+      font-weight: 700;
+      margin-bottom: 25px;
+      box-shadow: 0 4px 10px rgba(220,38,38,0.3);
+    }
+    .price-tag small {
+      font-size: 1rem;
+      font-weight: 400;
+    }
+    .hero-buttons .btn {
+      margin-right: 15px;
+      margin-bottom: 10px;
+    }
+    .hero-image {
+      text-align: center;
+    }
+    .hero-image img {
+      max-width: 100%;
+      border-radius: 30px;
+      box-shadow: var(--shadow);
+    }
+    .features {
+      padding: 80px 0;
+      background: var(--white);
+    }
+    .section-title {
+      text-align: center;
+      font-size: 2.5rem;
+      margin-bottom: 20px;
+      color: var(--text-dark);
+    }
+    .section-title span {
+      color: var(--primary);
+    }
+    .section-subtitle {
+      text-align: center;
+      color: var(--text-light);
+      max-width: 700px;
+      margin: 0 auto 50px;
+      font-size: 1.1rem;
+    }
+    .features-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 30px;
+    }
+    .feature-card {
+      background: var(--white);
+      padding: 30px 20px;
+      border-radius: 20px;
+      box-shadow: var(--shadow);
+      text-align: center;
+      transition: transform 0.3s;
+      border: 1px solid #ffe4c4;
+    }
+    .feature-card:hover {
+      transform: translateY(-8px);
+    }
+    .feature-icon {
+      font-size: 3rem;
+      color: var(--primary);
+      margin-bottom: 20px;
+    }
+    .feature-card h3 {
+      margin-bottom: 15px;
+      font-size: 1.4rem;
+    }
+    .feature-card p {
+      color: var(--text-light);
+    }
+    .order {
+      padding: 80px 0;
+      background: linear-gradient(135deg, #f97316, #dc2626);
+      color: white;
+      text-align: center;
+    }
+    .order h2 {
+      font-size: 2.8rem;
+      margin-bottom: 20px;
+    }
+    .order p {
+      font-size: 1.3rem;
+      margin-bottom: 30px;
+      opacity: 0.95;
+    }
+    .order .btn {
+      background: white;
+      color: var(--primary);
+      font-size: 1.2rem;
+      padding: 15px 40px;
+    }
+    .order .btn i {
+      margin-right: 8px;
+    }
+    .order .btn:hover {
+      background: #f1f1f1;
+    }
+    .contact-info {
+      margin-top: 30px;
+      font-size: 1.1rem;
+    }
+    .contact-info i {
+      margin-right: 10px;
+    }
+    footer {
+      background: #1f2937;
+      color: #d1d5db;
+      padding: 40px 0;
+      text-align: center;
+    }
+    .footer-links {
+      margin-bottom: 20px;
+    }
+    .footer-links a {
+      color: #d1d5db;
+      margin: 0 15px;
+      text-decoration: none;
+      transition: color 0.3s;
+    }
+    .footer-links a:hover {
+      color: var(--primary);
+    }
+    .social-links a {
+      color: #d1d5db;
+      margin: 0 10px;
+      font-size: 1.2rem;
+      transition: color 0.3s;
+    }
+    .social-links a:hover {
+      color: var(--primary);
+    }
+    @media (max-width: 768px) {
+      .menu-toggle {
+        display: block;
+      }
+      .nav-menu {
+        display: none;
+        flex-direction: column;
+        position: absolute;
+        top: 70px;
+        left: 0;
+        width: 100%;
+        background: var(--white);
+        box-shadow: var(--shadow);
+        padding: 20px 0;
+      }
+      .nav-menu.active {
+        display: flex;
+      }
+      .nav-menu li {
+        margin: 10px 0;
+        text-align: center;
+      }
+      .hero .container {
+        grid-template-columns: 1fr;
+        text-align: center;
+      }
+      .hero-content h1 {
+        font-size: 2.5rem;
+      }
+      .hero-content h1 span {
+        font-size: 2rem;
+      }
+      .price-tag {
+        font-size: 2rem;
+      }
+      .section-title {
+        font-size: 2rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container header-container">
+      <div class="logo">D'<span>AYAM</span></div>
+      <nav>
+        <ul class="nav-menu" id="nav-menu">
+          <li><a href="#home">Home</a></li>
+          <li><a href="#features">D'AYAM</a></li>
+          <li><a href="#order">Order</a></li>
+        </ul>
+      </nav>
+      <div class="menu-toggle" id="mobile-menu">
+        <i class="fas fa-bars"></i>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero Section with your image link -->
+    <section id="home" class="hero">
+      <div class="container">
+        <div class="hero-content">
+          <h1>D'AYAM<br><span>Ayam Goreng Rangup</span></h1>
+          <div class="price-tag">RM 10 <small>untuk 3 ketul</small></div>
+          <p>D'AYAM adalah ayam goreng sedap yang dibuat dengan ayam segar dan salut rangup keemasan. Ia menawarkan rasa ayam goreng klasik yang enak dan memuaskan. Produk ini khas sesuai untuk pelajar yang menginginkan makanan sedap dengan harga murah dan berpatutan. D'AYAM menyediakan pilihan ringkas, lazat dan mesra bajet untuk sesiapa yang mengidam ayam goreng klasik.</p>
+          <div class="hero-buttons">
+            <a href="#order" class="btn btn-wa"><i class="fab fa-whatsapp"></i> Order Now</a>
+          </div>
+        </div>
+        <div class="hero-image">
+          <!-- Gambar dari link yang awak bagi -->
+          <img src="AYAM.jpg" alt="D'AYAM Fried Chicken" style="width:100%; border-radius:30px;">
+        </div>
+      </div>
+    </section>
+
+    <!-- Features -->
+    <section id="features" class="features">
+      <div class="container">
+        <h2 class="section-title">Kenapa Pilih <span>D'AYAM</span>?</h2>
+        <p class="section-subtitle">Kami utamakan kesegaran, rasa dan harga mesra pelajar.</p>
+        <div class="features-grid">
+          <div class="feature-card">
+            <i class="fas fa-drumstick-bite feature-icon"></i>
+            <h3>Ayam Segar</h3>
+            <p>Kami hanya menggunakan ayam segar, bukan ayam beku – untuk rasa yang lebih enak.</p>
+          </div>
+          <div class="feature-card">
+            <i class="fas fa-fire feature-icon"></i>
+            <h3>Salut Rangup Keemasan</h3>
+            <p>Setiap ketul disalut dengan tepung istimewa dan digoreng hingga keemasan, rangup di luar, lembut di dalam.</p>
+          </div>
+          <div class="feature-card">
+            <i class="fas fa-gem feature-icon"></i>
+            <h3>Rasa Klasik Memuaskan</h3>
+            <p>Rasa ayam goreng klasik yang sedap, dibuat dengan rempah pilihan turun‑temurun.</p>
+          </div>
+          <div class="feature-card">
+            <i class="fas fa-user-graduate feature-icon"></i>
+            <h3>Harga Mesra Pelajar</h3>
+            <p>RM10 untuk 3 ketul – saiz besar, sesuai untuk pelajar dan semua yang mahukan makanan sedap dengan bajet.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Order -->
+    <section id="order" class="order">
+      <div class="container">
+        <h2>Order Sekarang!</h2>
+        <p>Tekan butang di bawah untuk order terus melalui WhatsApp.</p>
+        <a href="https://wa.me/60123456789?text=Saya%20nak%20order%20D'AYAM%203%20ketul%20RM10" class="btn" target="_blank">
+          <i class="fab fa-whatsapp"></i> WhatsApp Saya
+        </a>
+        <div class="contact-info">
+          <p><i class="fas fa-phone-alt"></i> 018-949-0245 ( HUMAIDI)</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      <div class="footer-links">
+        <a href="#home">Home</a>
+        <a href="#features"> D'AYAM</a>
+        <a href="#order">Order</a>
+      </div>
+      <div class="social-links">
+        <a href="#"><i class="fab fa-facebook-f"></i></a>
+        <a href="#"><i class="fab fa-instagram"></i></a>
+        <a href="#"><i class="fab fa-tiktok"></i></a>
+      </div>
+      <p>&copy; 2025 D'AYAM Fried Chicken. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <script>
+    const mobileMenu = document.getElementById('mobile-menu');
+    const navMenu = document.getElementById('nav-menu');
+    mobileMenu.addEventListener('click', () => {
+      navMenu.classList.toggle('active');
+    });
+  </script>
+</body>
+</html>
